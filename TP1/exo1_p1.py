@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 # =======================
 # 2) Lecture de l'image
 # =======================
-img = cv2.imread("TP1 VA/rgb.png")
+img = cv2.imread("TP1/rgb.png")
 if img is None:
     print("Erreur: image non trouvée.")
     exit()
