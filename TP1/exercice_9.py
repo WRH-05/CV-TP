@@ -1,5 +1,11 @@
+from pathlib import Path
+
 import cv2
 import matplotlib.pyplot as plt
+
+
+OUTPUT_DIR = Path(__file__).resolve().parent / "output"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 
 # Exercice 9 : Seuillage
@@ -32,4 +38,6 @@ def exercice_9():
     plt.plot(hist_bin)
     plt.title("Histogramme après seuillage")
 
+    plt.tight_layout()
+    plt.savefig(OUTPUT_DIR / "exercice_9.png", dpi=200)
     plt.show()

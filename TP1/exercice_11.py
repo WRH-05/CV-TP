@@ -1,6 +1,12 @@
+from pathlib import Path
+
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
+
+
+OUTPUT_DIR = Path(__file__).resolve().parent / "output"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 
 # Exercice 11 : Transformation logarithmique
@@ -37,4 +43,6 @@ def exercice_11():
     plt.plot(hist_log)
     plt.title("Histogramme après transformation")
 
+    plt.tight_layout()
+    plt.savefig(OUTPUT_DIR / "exercice_11.png", dpi=200)
     plt.show()

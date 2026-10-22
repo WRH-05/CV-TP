@@ -1,6 +1,12 @@
+from pathlib import Path
+
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
+
+
+OUTPUT_DIR = Path(__file__).resolve().parent / "output"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 
 # Exercice 5 : Étirement d'histogramme (expansion dynamique)
@@ -37,4 +43,6 @@ def exercice_5():
     plt.plot(hist_out)
     plt.title("Histogramme après étirement")
 
+    plt.tight_layout()
+    plt.savefig(OUTPUT_DIR / "exercice_5.png", dpi=200)
     plt.show()

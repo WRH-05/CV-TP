@@ -1,5 +1,12 @@
+from pathlib import Path
+
 import cv2
 import matplotlib.pyplot as plt
+import numpy as np
+
+
+OUTPUT_DIR = Path(__file__).resolve().parent / "output"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 
 # Exercice 1 : Lecture et analyse d'une image
@@ -12,29 +19,12 @@ def exercice_1():
 
     # 2. Afficher l'image originale et chaque canal (R, G, B)
     b, g, r = cv2.split(img)
-    img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+    zeros = np.zeros_like(r)
 
-    plt.figure(figsize=(10, 8))
-
-    plt.subplot(2, 2, 1)
-    plt.imshow(img_rgb)
-    plt.title("Image originale")
-    plt.axis("off")
-
-    plt.subplot(2, 2, 2)
-    plt.imshow(r, cmap="gray", vmin=0, vmax=255)
-    plt.title("Canal R")
-    plt.axis("off")
-
-    plt.subplot(2, 2, 3)
-    plt.imshow(g, cmap="gray", vmin=0, vmax=255)
-    plt.title("Canal G")
-    plt.axis("off")
-
-    plt.subplot(2, 2, 4)
-    plt.imshow(b, cmap="gray", vmin=0, vmax=255)
-    plt.title("Canal B")
-    plt.axis("off")
+    # Chaque canal est affiché en couleur : seule sa composante est conservée.
+    rouge = np.dstack([r, zeros, zeros])
+    vert = np.dstack([zeros, g, zeros])
+    bleu = np.dstack([zeros, zeros, b])
 
     # 3. Lire les deux images couleur
     img_c = cv2.imread("usthbc.jpg")
@@ -48,16 +38,38 @@ def exercice_1():
     print("usthbc.jpg en gris :", gray_c.shape)
     print("usthbs.jpg en gris :", gray_s.shape)
 
-    plt.figure(figsize=(10, 4))
+    plt.figure(figsize=(15, 10))
 
-    plt.subplot(1, 2, 1)
+    plt.subplot(2, 3, 1)
+    plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+    plt.title("Image originale")
+    plt.axis("off")
+
+    plt.subplot(2, 3, 2)
+    plt.imshow(rouge)
+    plt.title("Canal R")
+    plt.axis("off")
+
+    plt.subplot(2, 3, 3)
+    plt.imshow(vert)
+    plt.title("Canal G")
+    plt.axis("off")
+
+    plt.subplot(2, 3, 4)
+    plt.imshow(bleu)
+    plt.title("Canal B")
+    plt.axis("off")
+
+    plt.subplot(2, 3, 5)
     plt.imshow(gray_c, cmap="gray", vmin=0, vmax=255)
     plt.title("usthbc.jpg en niveaux de gris")
     plt.axis("off")
 
-    plt.subplot(1, 2, 2)
+    plt.subplot(2, 3, 6)
     plt.imshow(gray_s, cmap="gray", vmin=0, vmax=255)
     plt.title("usthbs.jpg en niveaux de gris")
     plt.axis("off")
 
+    plt.tight_layout()
+    plt.savefig(OUTPUT_DIR / "exercice_1.png", dpi=200)
     plt.show()

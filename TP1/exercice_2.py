@@ -1,5 +1,11 @@
+from pathlib import Path
+
 import cv2
 import matplotlib.pyplot as plt
+
+
+OUTPUT_DIR = Path(__file__).resolve().parent / "output"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 
 # Exercice 2 : Échantillonnage (réduction de résolution)
@@ -25,4 +31,6 @@ def exercice_2():
         plt.axis("off")
 
     # Comparaison : plus la résolution diminue, plus les détails fins disparaissent.
+    plt.tight_layout()
+    plt.savefig(OUTPUT_DIR / "exercice_2.png", dpi=200)
     plt.show()

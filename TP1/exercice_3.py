@@ -1,5 +1,11 @@
+from pathlib import Path
+
 import cv2
 import matplotlib.pyplot as plt
+
+
+OUTPUT_DIR = Path(__file__).resolve().parent / "output"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 
 # Exercice 3 : Quantification
@@ -34,4 +40,6 @@ def exercice_3():
     plt.title("1 bit")
     plt.axis("off")
 
+    plt.tight_layout()
+    plt.savefig(OUTPUT_DIR / "exercice_3.png", dpi=200)
     plt.show()

@@ -1,6 +1,12 @@
+from pathlib import Path
+
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
+
+
+OUTPUT_DIR = Path(__file__).resolve().parent / "output"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 
 # Exercice 10 : Gamma
@@ -35,4 +41,6 @@ def exercice_10():
     plt.plot(hist_gamma)
     plt.title("Histogramme après correction gamma")
 
+    plt.tight_layout()
+    plt.savefig(OUTPUT_DIR / "exercice_10.png", dpi=200)
     plt.show()

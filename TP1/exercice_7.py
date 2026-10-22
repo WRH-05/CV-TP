@@ -1,5 +1,11 @@
+from pathlib import Path
+
 import cv2
 import matplotlib.pyplot as plt
+
+
+OUTPUT_DIR = Path(__file__).resolve().parent / "output"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 
 # Exercice 7 : Égalisation d'histogramme
@@ -32,4 +38,6 @@ def exercice_7():
     plt.plot(hist_equalized)
     plt.title("Histogramme égalisé")
 
+    plt.tight_layout()
+    plt.savefig(OUTPUT_DIR / "exercice_7.png", dpi=200)
     plt.show()
