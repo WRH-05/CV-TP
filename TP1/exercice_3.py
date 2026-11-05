@@ -16,7 +16,7 @@ def exercice_3():
 
     img_4 = (img // 16) * 16      # 4 bits
     img_2 = (img // 64) * 64      # 2 bits
-    img_1 = (img // 128) * 128    # 1 bit
+    img_1 = (img // 255) * 255    # 1 bit
 
     plt.figure(figsize=(16, 4))
 

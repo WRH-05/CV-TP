@@ -12,7 +12,7 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 # Exercice 5 : Étirement d'histogramme (expansion dynamique)
 
 def exercice_5():
-    img = cv2.imread("usthbs.jpg")
+    img = cv2.imread("usthbc.jpg")
     img = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
     imin = np.min(img)
@@ -46,3 +46,4 @@ def exercice_5():
     plt.tight_layout()
     plt.savefig(OUTPUT_DIR / "exercice_5.png", dpi=200)
     plt.show()
+

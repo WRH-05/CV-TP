@@ -46,3 +46,6 @@ def exercice_11():
     plt.tight_layout()
     plt.savefig(OUTPUT_DIR / "exercice_11.png", dpi=200)
     plt.show()
+
+
+exercice_11()
