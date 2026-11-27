@@ -17,7 +17,7 @@ hx = np.array([[-1, 0, 1]], dtype=np.float32)       # Horizontal
 hy = np.array([[-1], [0], [1]], dtype=np.float32)   # Vertical
 
 Gx = cv2.filter2D(Gimg, cv2.CV_32F, hx)
-Gy = cv2.filter2D(Gimg, cv2.CV_32F, hy)
+Gy = cv2.filter2D(Gimg, cv2.CV_32F, hy) 
 
 G = np.sqrt(Gx**2 + Gy**2)
 

@@ -1,4 +1,5 @@
 /.vscode
 /__pycache__/
-TP1/tp01_extracted.txt
-TP1/__pycache__
+/TP1/tp01_extracted.txt
+/TP1/__pycache__
+/TP3/__pycache__
