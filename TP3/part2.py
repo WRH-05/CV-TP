@@ -4,7 +4,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-BASE_DIR = Path(__file__).resolve().parentc
+BASE_DIR = Path(__file__).resolve().parent
 def main():
     parser = argparse.ArgumentParser(description="Detection manuelle des coins de Harris.")
     parser.add_argument("--display", action="store_true", help="Afficher le résultat dans une fenêtre OpenCV.")
