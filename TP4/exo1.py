@@ -1,9 +1,12 @@
+import os
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
 
+# Répertoire où se trouve le script actuel
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Fonction Lucas-Kanade appelée ensuite dans exo2.py
+
 def lucas(img1_gris, img2_gris, taille=8, pas=4):
   hauteur, largeur = img1_gris.shape
   m = taille // 2
@@ -43,12 +46,17 @@ def lucas(img1_gris, img2_gris, taille=8, pas=4):
 
 
 if __name__ == "__main__":
-  # 1. Lire les deux images
-  img1 = cv2.imread("image1.bmp")
-  img2 = cv2.imread("image2.bmp")
+  # 1. Lire les deux images avec le chemin absolu dynamique
+  img1_path = os.path.join(SCRIPT_DIR, "image1.bmp")
+  img2_path = os.path.join(SCRIPT_DIR, "image2.bmp")
+
+  img1 = cv2.imread(img1_path)
+  img2 = cv2.imread(img2_path)
 
   if img1 is None or img2 is None:
-    raise FileNotFoundError("Verifier les noms des images.")
+    raise FileNotFoundError(
+        f"Impossible de trouver :\n  - {img1_path}\n  - {img2_path}"
+    )
 
   if img1.shape != img2.shape:
     raise ValueError("Les deux images doivent avoir la meme taille.")
@@ -76,14 +84,11 @@ if __name__ == "__main__":
   # Lucas-Kanade
   for y in range(m, hauteur - m, pas):
     for x in range(m, largeur - m, pas):
-
-      # Gradients dans la fenetre locale
       fx = Ix[y - m : y + m + 1, x - m : x + m + 1].flatten()
       fy = Iy[y - m : y + m + 1, x - m : x + m + 1].flatten()
       ft = It[y - m : y + m + 1, x - m : x + m + 1].flatten()
 
       # A [u v]T = b
-      # 4. Construire les matrices A et b
       A = np.array(
           [[np.sum(fx**2), np.sum(fx * fy)], [np.sum(fx * fy), np.sum(fy**2)]]
       )
@@ -92,10 +97,8 @@ if __name__ == "__main__":
       if abs(np.linalg.det(A)) < 1e-6:
         continue
 
-      # calculer u et v par la méthode des moindres carrés
       u, v = np.linalg.solve(A, b)
 
-      # Norme du deplacement en pixels
       d = np.sqrt(u**2 + v**2)
       if d < 1 or d > 30:
         continue
@@ -120,7 +123,7 @@ if __name__ == "__main__":
       scale=1,
   )
 
-  plt.title(f"Vecteurs de mouvement - Lucas-Kanade ({len(X)} vecteurs valides)")
+  plt.title(f"Vecteurs de mouvement - Lucas-Kanade ({len(X)} vecteurs)")
   plt.xlim(0, largeur)
   plt.ylim(hauteur, 0)
   plt.tight_layout()
