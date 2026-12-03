@@ -1,21 +1,17 @@
-import glob
-import os
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
 
 
+# Fonction Lucas-Kanade appelée ensuite dans exo2.py
 def lucas(img1_gris, img2_gris, taille=8, pas=4):
-  """Fonction Lucas-Kanade utilisable pour une paire d'images ou dans la vidéo (exo2)."""
-  I1 = img1_gris.astype(np.float64)
-  I2 = img2_gris.astype(np.float64)
-
-  Ix = cv2.Sobel(I1, cv2.CV_64F, 1, 0, ksize=3)
-  Iy = cv2.Sobel(I1, cv2.CV_64F, 0, 1, ksize=3)
-  It = I2 - I1
-
+  hauteur, largeur = img1_gris.shape
   m = taille // 2
-  hauteur, largeur = I1.shape
+
+  Ix = cv2.Sobel(img1_gris.astype(np.float64), cv2.CV_64F, 1, 0, ksize=3)
+  Iy = cv2.Sobel(img1_gris.astype(np.float64), cv2.CV_64F, 0, 1, ksize=3)
+  It = img2_gris.astype(np.float64) - img1_gris.astype(np.float64)
+
   X, Y, U, V = [], [], [], []
 
   for y in range(m, hauteur - m, pas):
@@ -47,21 +43,12 @@ def lucas(img1_gris, img2_gris, taille=8, pas=4):
 
 
 if __name__ == "__main__":
-  # 1. Lire les deux images (cherche d'abord image1/image2, sinon prend les deux premières images trouvées)
-  if os.path.exists("image1.png") and os.path.exists("image2.png"):
-    img1 = cv2.imread("image1.png")
-    img2 = cv2.imread("image2.png")
-  else:
-    fichiers = sorted(glob.glob("*.png") + glob.glob("*.jpg"))
-    if len(fichiers) >= 2:
-      img1 = cv2.imread(fichiers[0])
-      img2 = cv2.imread(fichiers[1])
-    else:
-      img1 = None
-      img2 = None
+  # 1. Lire les deux images
+  img1 = cv2.imread("image1.bmp")
+  img2 = cv2.imread("image2.bmp")
 
   if img1 is None or img2 is None:
-    raise FileNotFoundError("Verifier les noms des images dans le repertoire.")
+    raise FileNotFoundError("Verifier les noms des images.")
 
   if img1.shape != img2.shape:
     raise ValueError("Les deux images doivent avoir la meme taille.")
