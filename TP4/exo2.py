@@ -4,7 +4,7 @@ import numpy as np
 from exo2 import lucas
 
 # 1 Ouvrir la vidéo
-cap = .........
+cap = "TP4/traffic.avi"
 
 if not cap.isOpened():
     print("Erreur : impossible d'ouvrir la vidéo")
